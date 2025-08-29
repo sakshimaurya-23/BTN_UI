@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Credit Analyzer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "IBM Plex Sans", Arial, sans-serif;
+    }
+
+    body {
+      background: var(--color-bg-gradient-01, linear-gradient(180deg, #F4F4F4 0%, #C7DAFF 129.11%));
+    }
+
+    .navbar {
+      width: 100%;
+      height: 54px;
+      background: #000;
+      color: #fff;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar-left img.icon {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    .navbar h1 {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 20px;
+      letter-spacing: 0.16px;
+      color: #fff;
+    }
+
+    .navbar .bold {
+      font-weight: 400;
+    }
+
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .navbar-right img.icon {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .name {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+      letter-spacing: 0.16px;
+      color: #fff;
+    }
+
+    .header {
+      background: url('Icon/Banner.png') no-repeat center/cover;
+      padding: 2rem;
+      color: white;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      min-height: 180px;
+    }
+
+    .tab-bar {
+      background-color: #e0e0e0;
+      padding: 0.5rem 2rem;
+      font-size: 0.9rem;
+    }
+
+    .container {
+      padding: 2rem;
+    }
+
+    .home-section {
+      background: white;
+      padding: 2rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      flex: 1;
+      background-color: #f8f8f8;
+      padding: 1rem;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .card p{
+      color: var(--Text-text-secondary, #525252);
+font-family: "IBM Plex Sans";
+font-size: 14px;
+font-style: normal;
+font-weight: 400;
+line-height: 20px; /* 142.857% */
+letter-spacing: 0.16px;
+    }
+
+    .card h3 {
+      color: #000;
+font-family: "IBM Plex Sans";
+font-size: 20px;
+font-style: normal;
+font-weight: 500;
+line-height: 26px; /* 130% */
+letter-spacing: 0.16px;
+padding-bottom: 20px;
+padding-top: 20px;
+    }
+
+    .document-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .document-section img {
+      width: 80px;
+      margin-bottom: 1rem;
+    }
+
+    .document-section h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .document-section p {
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .start-button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      font-size: 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f4f4f4;
+  padding: 12px;
+  border-radius: 4px 4px 0 0;
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.icon-only-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;    /* Button width */
+  height: 32px;   /* Button height */
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.icon-only-button img {
+  width: 20px;   /* Icon width */
+  height: 20px;  /* Icon height */
+}
+
+.icon-only-button:hover {
+  background-color: rgba(0, 0, 0, 0.05);}
+
+
+
+    .start-button:hover {
+      background-color: #0056b3;
+    }
+
+    .section-heading {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #333;
+    }
+/* 
+    body {
+  font-family: Arial, sans-serif;
+  background: #eef3ff;
+  margin: 0;
+  padding: 20px;
+} */
+
+.table-container {
+  background: #fff;
+  
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.table-header {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.search-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 10px;
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.upload-button {
+  background-color: #0062ff;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.document-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.document-table th, .document-table td {
+  padding: 16px 20px;
+  text-align: left;
+}
+
+.document-table thead {
+  background-color: #f5f5f5;
+}
+.plus-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+      .upload-combined-btn {
+  background: #0066ff;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  font-size: 18px;
+  border-radius: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.document-table tbody tr {
+  border-bottom: 1px solid #eee;
+}
+
+.search-bar {
+  padding: 10px;
+  margin-right: 1225px;
+  border: none;
+  font-size: 16px;
+  width: 200px;
+  background: transparent;
+  outline: none;
+}
+
+.document-table a {
+  color: #0062ff;
+  text-decoration: none;
+  font-family: "IBM Plex Sans", Arial, sans-serif;
+}
+
+.status {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.approved {
+  background-color: #b2f2bb;
+  color: #0b7500;
+}
+
+.drafted {
+  background-color: #d0ebff;
+  color: #1c7ed6;
+}
+
+.rejected {
+  background-color: #ffc9c9;
+  color: #c92a2a;
+}
+
+.review-link {
+  color: #0062ff;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: #f5f5f5;
+  font-size: 14px;
+}
+
+.page-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.toolbar-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: white;
+  padding: 12px 16px;
+  /* border-radius: 8px; */
+  box-shadow: 0 0 1px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  /* max-width: 1400px; */
+  /* margin: 0 auto; */
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  font-size: 16px;
+  color: #555;
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.upload-btn {
+  background-color: #0062ff; /* Bright blue */
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  /* border-radius: 4px; */
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.upload-btn:hover {
+  background-color: #0066d6;
+}
+
+
+
+
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="navbar-left">
+      <img src="Icon/ham.png" alt="Menu" class="icon" />
+      <h1>Smart Credit <span class="bold">Analyzer</span></h1>
+    </div>
+    <div class="navbar-right">
+      <img src="Icon/Task--complete.png" class="icon" alt="Tasks" />
+      <img src="Icon/Settings.png" class="icon" alt="Settings" />
+      <img src="Icon/Notification--new.png" class="icon" alt="Notifications" />
+      <span class="name">Rina Dewi</span>
+      <img src="Icon/Avatar.png" class="avatar" alt="Avatar" />
+      <img src="Icon/Dropdown.svg" class="icon" alt="Dropdown" />
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <div class="header"></div>
+
+  <!-- TAB BAR -->
+  <div class="tab-bar">Credit Checklist Request</div>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+    <div class="home-section">
+      <div class="card">
+        <img src="Icon/Search.png" alt="Search" style="width: 32px;
+        height: 32px;
+        flex-shrink: 0;">
+        <h3>Search</h3>
+        <p>Search across the bank statement stored in the application and start/continue to analyze where you left off.</p>
+      </div>
+      <div class="card">
+        <img src="Icon/Upload.png" alt="Upload" style="width: 32px;
+        height: 32px;
+        flex-shrink: 0;">
+        <h3>Upload</h3>
+        <p>Upload single or multiple bank statements in PDF/Tiff/Docs file to be analyzed.<br>The uploaded documents can be reviewed or saved as a draft to be checked later.</p>
+      </div>
+      <div class="card">
+        <img src="Icon/Analyze.png" alt="Analyze" style="width: 32px;
+        height: 32px;
+        flex-shrink: 0;">
+        <h3>Analyze</h3>
+        <p>Analyze single or multiple bank statements for fraud indication.<br>Recommendation will be provided based on risk level score to ease the decision maker of approval.</p>
+      </div>
+    </div>
+
+    
+    <h2 class="section-heading">Document List</h2>
+
+    <div class="table-container">
+        <!-- <div class="table-header"> -->
+          <!-- <input type="text" placeholder="Search document" class="search-bar" /> -->
+          <div class="table-actions">
+            <div class="top-bar">
+              <input type="text" class="search-input" placeholder="Search document" />
+              <div class="icons">
+                <img src="Icon/Filter.svg" alt="Filter" class="icon" />
+                <img src="Icon/Refresh.svg" alt="Refresh" class="icon" />
+                <button class="upload-btn">Upload +</button>
+              </div>
+            </div>
+          <!-- </div> -->
+        </div> 
+
+        <!-- <div class="top-bar">
+          <input type="text" class="search-input" placeholder="Search document" />
+          <div class="icons">
+            <img src="Icon/Filter.svg" alt="Filter" class="icon" />
+            <img src="Icon/Refresh.svg" alt="Refresh" class="icon" />
+            <button class="upload-btn">Upload +</button>
+          </div>
+        </div> -->
+        
+        
+      
+        <table class="document-table">
+          <thead>
+            <tr>
+              <th>Document Name</th>
+              <th>Last Checked</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="#">Bank Account Statement 1.pdf</a></td>
+              <td>04/02/2025, 13:00:01</td>
+              <td><span class="status approved">Approved</span></td>
+              <td><a href="#" class="review-link">Review</a></td>
+            </tr>
+            <tr>
+              <td><a href="#">Bank Account Statement 2.pdf</a></td>
+              <td>04/03/2025, 12:00:10</td>
+              <td><span class="status drafted">Drafted</span></td>
+              <td><a href="#" class="review-link">Review</a></td>
+            </tr>
+            <tr>
+              <td><a href="#">Bank Account Statement.pdf</a></td>
+              <td>04/03/2025, 11:00:03</td>
+              <td><span class="status rejected">Rejected</span></td>
+              <td><a href="#" class="review-link">Review</a></td>
+            </tr>
+          </tbody>
+        </table>
+      
+        <div class="pagination">
+          <span>1 – 3 of 3 items</span>
+          <div class="page-controls">
+            <button>◀</button>
+            <span>1 of 1 pages</span>
+            <button>▶</button>
+          </div>
+        </div>
+      </div>
+      
+
+   
+    </div>
+  </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
